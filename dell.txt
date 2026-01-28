@@ -1,0 +1,23 @@
+#!/bin/bash
+while true; do
+clear
+echo "===================================="
+echo "    DELL 3180 MASTER PANEL v8.0"
+echo "===================================="
+echo "1) RAM Clean       2) Install Brew"
+echo "3) Firmware Menu   4) Performance Mode"
+echo "5) Battery Info    6) Unlock USB Ports"
+echo "7) MAC Address     8) CPU Temp"
+echo "9) System Info     10) ZRAM Reset"
+echo "11) Clear Cache    12) Storage Check"
+echo "13) Exit"
+echo "===================================="
+read -p "Select Option: " o
+case $o in
+1) sudo sync && echo 3 | sudo tee /proc/sys/vm/drop_caches ;;
+2) curl -Ls git.io/vddgY | bash ;;
+3) curl -L -O https://mrchromebox.tech/firmware-util.sh && sudo bash firmware-util.sh ;;
+4) echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor ;;
+5) battery_test 0 ;;
+6) sudo chmod -R 777 /dev/bus/usb/ ;;
+7) sudo ifconfig mlan0 down && sudo ifconfig mlan0 hw ether $(printf "00:00:00:00:00:00" $((RANDOM
